@@ -1,0 +1,45 @@
+18.12.2026
+hpsof mit myai von swisscom
+
+main.go
+  wunschStandard auf "" gesetzt (vorher z.b "Generic" oder "Alcor"
+
+mit konsolenfenster (zum testen)
+  go build -o veka-kk-lesen-konsole.exe
+
+ohne fenster (zum verteilen /prod-betrieb | beenden über task-manager)
+  go build -ldflags "-H=windowsgui -s -w" -o veka-kk-lesen.exe
+
+mit  -X card-reader ueberschreiben (mit python-script ermitteln)
+  go build -ldflags "-H=windowsgui -s -w -X main.wunschStandard=Generic" -o veka-kk-lesen.exe
+  go build -ldflags "-H=windowsgui -s -w -X main.wunschStandard=" -o veka-kk-lesen.exe   <== nicht notwendig, da default in code leer ist
+falls wunsch Leerzeichen hat:
+  go build -ldflags "-H=windowsgui -s -w -X 'main.wunschStandard=Alcorlink USB'" -o ...
+
+aufruf exe : 
+  parameter für leser kann übergeben werden z.b. veka-kk-lesen.exe Generic 
+  der leser kann z.b. mit py veka.py ermittelt werden (vorsicht: stimmt nicht mit anzeige im geräte-mgr überein!)
+
+Gut zu wissen
+  Reihenfolge: 
+    Ein Parameter beim Start (veka-kk-lesen.exe Alcor) gilt weiterhin vor dem eingebauten Wert.
+  Tippfehler: 
+    Wenn der Name nach -X falsch geschrieben ist (z.B. main.wunschstandard), 
+    meldet Go keinen Fehler. Es gilt dann einfach der Wert aus dem Code. 
+    Am schnellsten prüfst du das mit der Version mit Konsolenfenster: 
+    Zeigt beim Start an, welche Leser überwacht werden.
+  Nur Text: 
+    -X funktioniert nur bei Text-Variablen (string). Für warten oder versuche geht es so nicht.
+
+ablage in autostart-folder :
+C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup
+.exe in autostart legen => win+r => Shell:startup
+
+hinweis:
+hin-cardreader aktiv? - nur einfügen in dessen einstellungen wählen, damit nicht autom. browser geöffnet wird...
+
+test :
+80756003120017119833
+80756008810013578085
+
+

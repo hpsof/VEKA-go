@@ -1,0 +1,94 @@
+09.12.2026
+
+Ja, das geht. In Go schreibst du ein Programm, das zu einer einzelnen .exe wird. Auf dem Praxis-PC braucht es dann kein Python und keine Pakete mehr. Es kommt nur die .exe in den Autostart.
+
+Die Go-Version macht dasselbe wie das Python-Script. Zusätzlich:
+
+
+Eine Karte, die beim Start schon steckt, wird ignoriert. So wird nichts mehr ins falsche Fenster getippt.
+
+Wird der Leser abgezogen, wartet das Programm, bis er wieder da ist.
+
+
+1️⃣ Go installieren
+
+Lade Go von go.dev/dl herunter (Windows-Installer .msi) und installiere es. Danach eine neue Konsole öffnen und prüfen:
+
+go version
+
+2️⃣ Projekt anlegen
+
+Lege zuerst einen Ordner an und richte das Projekt ein. Wenn das Laufwerk G: nicht erreichbar ist, nimm einen lokalen Ordner wie C:\Tools\veka.
+
+mkdir C:\Tools\veka
+cd C:\Tools\veka
+go mod init veka
+go get github.com/ebfe/scard
+
+3️⃣ Datei main.go
+
+
+4️⃣ .exe erstellen
+
+Zum Testen, mit Konsolenfenster:
+
+go build -o veka-tippen.exe
+veka-tippen.exe
+
+Für den Autostart, ohne Fenster:
+
+go build -ldflags "-H=windowsgui -s -w" -o veka-tippen.exe
+
+Diese .exe legst du in den Autostart (Win + R → shell:startup). Beenden kannst du sie über den Task-Manager (Prozess «veka-tippen.exe»).
+
+💡 Hinweise
+
+
+Nicht getestet: Ich konnte den Code nicht mit deinem Leser und deiner Karte ausprobieren. Teste ihn zuerst mit der Version mit Konsolenfenster. Wenn beim Kompilieren oder beim Lesen eine Fehlermeldung kommt, schick sie mir.
+
+Gleiche Einstellungen wie in Python: Oben im Code stehen Leser, Wartezeit, Anzahl Versuche und Tab/Enter danach. Nach einer Änderung musst du die .exe neu erstellen.
+
+Auf andere PCs übertragen: Die .exe einfach kopieren. Dort braucht es weder Go noch Python.
+
+Virenscanner: Ein selbst erstelltes Programm, das Tastatureingaben simuliert, wird manchmal als verdächtig gemeldet. Dann die .exe im Virenscanner als Ausnahme eintragen.
+
+Programme mit Administratorrechten: Wie beim Python-Script kann die .exe dort nur tippen, wenn sie selbst auch als Administrator läuft.
+
+-- 17.12.2026
+--
+neuer identischer Reader verwendet auf notebook hp
+nun erscheinen zwei cardreader mit dem python-script
+--
+G:\tools\veka-kk-lesen-python>py veka.py
+Gefundene Leser:
+  [0] Alcorlink USB Smart Card Reader 0
+  [1] Alcorlink USB Smart Card Reader 1
+  Keine Karte in: Alcorlink USB Smart Card Reader 0
+Verwende Leser: Alcorlink USB Smart Card Reader 1
+
+das go-prgramm funktioniert nicht mehr, da kein "Generic…" existiert...
+damit ausausgabe sichtbar ist in der Konsole : go build -o veka-tippen.exe !
+
+G:\tools\veka-kk-lesen-go>veka-kk-lesen.exe
+kein Leser mit 'Generic' gefunden - neuer Versuch in 3 s ...
+kein Leser mit 'Generic' gefunden - neuer Versuch in 3 s ...
+kein Leser mit 'Generic' gefunden - neuer Versuch in 3 s …
+
+aber mit angabe des Readers als param eht es wieder (nur temporäre lösung)
+G:\tools\veka-kk-lesen-go>veka-kk-lesen.exe "Alcorlink USB Smart Card Reader 1"
+Warte auf Karte im Leser 'Alcorlink USB Smart Card Reader 1' ... (Ctrl+C zum Beenden)
+VeKa-Nr.: 80756003120017119833
+VeKa-Nr.: 80756003120017119833
+
+unterschied python-script zu go-programm :
+das go-prgramm überwacht nicht alle gefundenen Reader!
+daher : Anpassungen nötig (danke myai)
+
+--
+test mit angepasstem prog (liest alle reader) in der Konsole notebook hpsof:
+G:\tools\veka-kk-lesen-go>veka-kk-lesen-konsole.exe
+Überwache Leser (Ctrl+C zum Beenden):
+  - Alcorlink USB Smart Card Reader 0
+  - Alcorlink USB Smart Card Reader 1
+VeKa-Nr. (Alcorlink USB Smart Card Reader 1): 80756003120017119833
+VeKa-Nr. (Alcorlink USB Smart Card Reader 1): 80756003120017119833
