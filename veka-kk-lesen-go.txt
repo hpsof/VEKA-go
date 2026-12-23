@@ -1,3 +1,13 @@
+23.12.2026
+neuer Reader csl  usb c smcartcard 2in1 nfc mod.nr 307386 ca. 40 chf via Digitec
+G:\sofim_git_repos\VEKA-go>veka-kk-lesen-konsole.exe
+Überwache Leser (Ctrl+C zum Beenden):
+  - Alcorlink USB Smart Card Reader 0
+  - Generic Contactless Card Reader 0
+  - Generic EMV Smartcard Reader 0
+VeKa-Nr. (Generic EMV Smartcard Reader 0): 80756003120017119833
+
+
 09.12.2026
 
 Ja, das geht. In Go schreibst du ein Programm, das zu einer einzelnen .exe wird. Auf dem Praxis-PC braucht es dann kein Python und keine Pakete mehr. Es kommt nur die .exe in den Autostart.
